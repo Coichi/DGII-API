@@ -11,7 +11,7 @@ const rncUrl = "https://dgii.gov.do/app/WebApps/ConsultasWeb2/ConsultasWeb/consu
 const ncfUrl = "https://dgii.gov.do/app/WebApps/ConsultasWeb2/ConsultasWeb/consultas/ncf.aspx";
 
 function fetchRNC(rnc) {
-    const nightmare = Nightmare({ show: true });
+    const nightmare = Nightmare({ show: false });
     const result = 
         nightmare
             .goto(rncUrl)
@@ -35,7 +35,7 @@ function fetchRNC(rnc) {
 }
 
 function fetchNCF(rnc, ncf) {
-    const nightmare = Nightmare({ show: true });
+    const nightmare = Nightmare({ show: false });
     const result = 
         nightmare
             .goto(ncfUrl)
