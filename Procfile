@@ -1,1 +1,1 @@
-web: node server.js
+web: DEBUG=* xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" node --harmony server.js
