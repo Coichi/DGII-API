@@ -64,61 +64,69 @@ app.get("/", function(req, res) {
 });
 
 app.get("/rnc", async function(req, res) {
-    const $ = await fetchRNC(req.query.rnc);
-    const value = {
-        encontrado: false,
-        cedulaRnc: "",
-        razonSocial: "",
-        nombreComercial: "",
-        categoria: "",
-        regimenPagos: "",
-        estado: "",
-        actividadEconomica: "",
-        administracionLocal: ""
-    }
+	if (req.query.token === "Soluflex01*") {
+		const $ = await fetchRNC(req.query.rnc);
+		const value = {
+			encontrado: false,
+			cedulaRnc: "",
+			razonSocial: "",
+			nombreComercial: "",
+			categoria: "",
+			regimenPagos: "",
+			estado: "",
+			actividadEconomica: "",
+			administracionLocal: ""
+		}
 
-    if ($) {
-        value.encontrado = $("tbody").html() !== null;
-        $("td", "tbody").each((i, elem) => {
-            switch(i) {
-                case 1: value.cedulaRnc = $(elem).text();  break;
-                case 3: value.razonSocial = $(elem).text(); break;
-                case 5: value.nombreComercial = $(elem).text(); break;
-                case 7: value.categoria = $(elem).text(); break;
-                case 9: value.regimenPagos = $(elem).text(); break;
-                case 11: value.estado = $(elem).text(); break;
-                case 13: value.actividadEconomica = $(elem).text(); break;
-                case 15: value.administracionLocal = $(elem).text(); break;            
-            }
-        });
-    } 
+		if ($) {
+			value.encontrado = $("tbody").html() !== null;
+			$("td", "tbody").each((i, elem) => {
+				switch(i) {
+					case 1: value.cedulaRnc = $(elem).text();  break;
+					case 3: value.razonSocial = $(elem).text(); break;
+					case 5: value.nombreComercial = $(elem).text(); break;
+					case 7: value.categoria = $(elem).text(); break;
+					case 9: value.regimenPagos = $(elem).text(); break;
+					case 11: value.estado = $(elem).text(); break;
+					case 13: value.actividadEconomica = $(elem).text(); break;
+					case 15: value.administracionLocal = $(elem).text(); break;            
+				}
+			});
+		} 
 
-    res.send(value);
+		res.send(value);
+	} else {
+		res.send("Token invalid");
+	}
 });
 
 app.get("/ncf", async function(req, res) {
-    const $ = await fetchNCF(req.query.rnc, req.query.ncf);
-    const value = {
-        encontrado: false,
-        cedulaRnc: "",
-        razonSocial: "",
-        tipoComprobante: "",
-        ncf: "",
-        estado: "",
-        validoHasta: ""
-    }
+    if (req.query.token === "Soluflex01*") {
+		const $ = await fetchNCF(req.query.rnc, req.query.ncf);
+		const value = {
+			encontrado: false,
+			cedulaRnc: "",
+			razonSocial: "",
+			tipoComprobante: "",
+			ncf: "",
+			estado: "",
+			validoHasta: ""
+		}
 
-    if ($) {
-        value.encontrado = $("tbody").html() !== null;
-        value.cedulaRnc = $("#cphMain_lblRncCedula", "tbody").text();
-        value.razonSocial = $("#cphMain_lblRazonSocial", "tbody").text();
-        value.tipoComprobante = $("#cphMain_lblTipoComprobante", "tbody").text();
-        value.ncf = $("#cphMain_lblNCF", "tbody").text();
-        value.estado = $("#cphMain_lblEstado", "tbody").text();
-        value.validoHasta = $("#cphMain_lblVigencia", "tbody").text();
-    } 
-
-    res.send(value);
+		if ($) {
+			value.encontrado = $("tbody").html() !== null;
+			value.cedulaRnc = $("#cphMain_lblRncCedula", "tbody").text();
+			value.razonSocial = $("#cphMain_lblRazonSocial", "tbody").text();
+			value.tipoComprobante = $("#cphMain_lblTipoComprobante", "tbody").text();
+			value.ncf = $("#cphMain_lblNCF", "tbody").text();
+			value.estado = $("#cphMain_lblEstado", "tbody").text();
+			value.validoHasta = $("#cphMain_lblVigencia", "tbody").text();
+		} 
+		
+		res.send(value);
+	} else {
+		res.send("Token invalid");
+	}
 });
 
 app.listen(port, function() {
